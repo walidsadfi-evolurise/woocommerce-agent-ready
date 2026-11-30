@@ -1,6 +1,6 @@
 {
-  "name": "woocommerce-agent-ready",
-  "version": "0.1.0",
+  "name": "@evolurise/woocommerce-agent-ready",
+  "version": "0.1.1",
   "description": "Audit a WooCommerce store for agentic commerce readiness: Store API, product data, structured data, robots, MCP, cart and performance. Score out of 100 with actionable fixes.",
   "keywords": [
     "woocommerce",
@@ -16,7 +16,14 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/walidsadfi-evolurise/woocommerce-agent-ready.git"
+    "url": "git+https://github.com/walidsadfi-evolurise/woocommerce-agent-ready.git"
+  },
+  "homepage": "https://github.com/walidsadfi-evolurise/woocommerce-agent-ready#readme",
+  "bugs": {
+    "url": "https://github.com/walidsadfi-evolurise/woocommerce-agent-ready/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "type": "module",
   "engines": {
@@ -41,7 +48,8 @@
     "test:watch": "vitest",
     "lint": "eslint src test",
     "check": "npm run typecheck && npm run lint && npm run test",
-    "prepublishOnly": "npm run check && npm run build"
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run check"
   },
   "dependencies": {
     "commander": "^13.1.0"

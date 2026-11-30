@@ -4,6 +4,18 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] - 2026-11-30
+
+### Fixed
+
+- Release workflow: it read `secrets` in a step `if`, which GitHub rejects, so the workflow file was invalid and every push showed a failed run.
+
+### Changed
+
+- Runs straight from GitHub: `npx -y github:walidsadfi-evolurise/woocommerce-agent-ready <url>` (the package now builds on `prepare`).
+- npm package named `@evolurise/woocommerce-agent-ready` ahead of its first publication; the command stays `woo-agent-ready`. Publishing uses npm trusted publishing (OIDC) instead of a stored token (see `RELEASING.md`).
+- Docker image built for `linux/amd64` and `linux/arm64`.
+
 ## [0.1.0] - 2026-11-04
 
 ### Added

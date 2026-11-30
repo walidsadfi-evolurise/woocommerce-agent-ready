@@ -48,13 +48,10 @@ Agentic commerce arrived faster than most catalogs were ready for it. AI search 
 Requires Node.js 20 or newer.
 
 ```bash
-git clone https://github.com/walidsadfi-evolurise/woocommerce-agent-ready.git
-cd woocommerce-agent-ready
-npm install && npm run build
-node dist/cli.js https://shop.example.com
+npx -y github:walidsadfi-evolurise/woocommerce-agent-ready https://shop.example.com
 ```
 
-`npx woocommerce-agent-ready` and the `ghcr.io/walidsadfi-evolurise/woocommerce-agent-ready` image become available with the first tagged release (see the Release workflow).
+That installs and builds the tool straight from GitHub, no clone needed. The npm package (`@evolurise/woocommerce-agent-ready`) and the `ghcr.io/walidsadfi-evolurise/woocommerce-agent-ready` image come with the first tagged release.
 
 With Docker (the report is written to the mounted directory):
 
