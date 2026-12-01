@@ -1,7 +1,8 @@
 # woocommerce-agent-ready
 
 [![CI](https://github.com/walidsadfi-evolurise/woocommerce-agent-ready/actions/workflows/ci.yml/badge.svg)](https://github.com/walidsadfi-evolurise/woocommerce-agent-ready/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![npm](https://img.shields.io/npm/v/@evolurise/woocommerce-agent-ready)](https://www.npmjs.com/package/@evolurise/woocommerce-agent-ready)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/walidsadfi-evolurise/woocommerce-agent-ready/blob/main/LICENSE)
 
 **Can AI shopping agents find, compare and buy from your WooCommerce store?**
 
@@ -48,7 +49,7 @@ Agentic commerce arrived faster than most catalogs were ready for it. AI search 
 Requires Node.js 20 or newer.
 
 ```bash
-npx -y github:walidsadfi-evolurise/woocommerce-agent-ready https://shop.example.com
+npx -y @evolurise/woocommerce-agent-ready https://shop.example.com
 ```
 
 That installs and builds the tool straight from GitHub, no clone needed. The npm package (`@evolurise/woocommerce-agent-ready`) and the `ghcr.io/walidsadfi-evolurise/woocommerce-agent-ready` image come with the first tagged release.
