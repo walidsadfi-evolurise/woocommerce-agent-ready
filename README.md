@@ -153,7 +153,7 @@ Tests run against an in-process mock store (`test/mock-store.ts`) whose behaviou
 - `v0.3` Variation-level audit (SKU and GTIN per variation)
 - `v0.3` GitHub Action with a readiness badge
 
-Issues and PRs welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Issues and PRs welcome. See [CONTRIBUTING.md](https://github.com/walidsadfi-evolurise/woocommerce-agent-ready/blob/main/CONTRIBUTING.md).
 
 ## License
 
