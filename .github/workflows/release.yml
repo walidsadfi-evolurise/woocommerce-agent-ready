@@ -25,11 +25,28 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run build
-      - name: Publish to npm with provenance (needs NPM_TOKEN)
-        if: ${{ secrets.NPM_TOKEN != '' }}
-        run: npm publish --access public --provenance
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      # ---- npm (trusted publishing over OIDC: no token stored anywhere) ----
+      # The first version is published by hand (RELEASING.md); from then on each tag is published here,
+      # once the trusted publisher is configured on npmjs.com. A failure here does not stop the image or
+      # the GitHub release; it fails the run at the end instead.
+      - name: Is the package on npm yet?
+        id: npm
+        run: |
+          NAME="$(node -p "require('./package.json').name")"
+          if curl -fsS "https://registry.npmjs.org/${NAME/\//%2F}" | node -e 'let s="";process.stdin.on("data",(d)=>(s+=d)).on("end",()=>{try{process.exit(JSON.parse(s)["dist-tags"]?.latest?0:1)}catch{process.exit(1)}})'; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::$NAME is not on npm yet: the first publish is manual, see RELEASING.md"
+          fi
+      - name: Publish to npm with provenance
+        id: npm_publish
+        if: steps.npm.outputs.exists == 'true'
+        continue-on-error: true
+        run: |
+          npm install -g "npm@^11.5.1"
+          npm publish --access public --provenance
+      - uses: docker/setup-qemu-action@v3
       - uses: docker/setup-buildx-action@v3
       - uses: docker/login-action@v3
         with:
@@ -45,6 +62,7 @@ jobs:
       - uses: docker/build-push-action@v6
         with:
           context: .
+          platforms: linux/amd64,linux/arm64
           push: true
           tags: ${{ steps.tags.outputs.tags }}
           cache-from: type=gha
@@ -52,3 +70,8 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           generate_release_notes: true
+      - name: Fail the run if the npm publish failed
+        if: steps.npm_publish.outcome == 'failure'
+        run: |
+          echo "::error::npm publish failed. Check the trusted publisher of this package on npmjs.com (Settings): GitHub Actions, user walidsadfi-evolurise, repository ${GITHUB_REPOSITORY#*/}, workflow release.yml."
+          exit 1
